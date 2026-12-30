@@ -17,7 +17,7 @@ from thermia_genesis.v17_1.enums import MixValveMode
 class Heat(Subsystem):
     """The heating system (chapter 5.1)."""
 
-    enable_fixed_system_supply_set_point = coil(41)
+    enable_fixed_system_supply_set_point = coil(41, writable=True)
 
     # Alarms
     system_supply_low_temperature_alarm = discrete_input(24)
@@ -76,9 +76,9 @@ class Heat(Subsystem):
 class MixValve1(Subsystem):
     """Mix valve 1 (chapter 5.2), an optional part of heat; enabled by coil 11."""
 
-    enable = coil(11)
-    enable_outdoor_temperature_dependent_cooling = coil(37)
-    enable_internal_brine_pump_when_cooling = coil(38)
+    enable = coil(11, writable=True)
+    enable_outdoor_temperature_dependent_cooling = coil(37, writable=True)
+    enable_internal_brine_pump_when_cooling = coil(38, writable=True)
 
     # Alarms
     supply_line_sensor_alarm = discrete_input(36)

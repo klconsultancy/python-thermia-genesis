@@ -398,10 +398,22 @@ WRITABLE = {
         "enable_heat",
         "power_consumption_control_mode",
         "input_power_limit",
+        "enable_external_additional_heater",
+        "enable_outdoor_temperature_dependent_external_heater",
+        "enabled_immersion_heater",
+        "outdoor_temperature_source",
     },
-    "Heat": {"comfort_wheel_setting"},
+    "Heat": {"comfort_wheel_setting", "enable_fixed_system_supply_set_point"},
+    "MixValve1": {
+        "enable",
+        "enable_outdoor_temperature_dependent_cooling",
+        "enable_internal_brine_pump_when_cooling",
+    },
     "TapWater": {"start_temperature", "stop_temperature"},
     "Status": {"operational_mode"},
+    "Cooling": {"enable_active_cooling", "enable_passive_cooling"},
+    "Pool": {"enable_pool", "enable_external_additional_heater"},
+    "ElectricMeter": {"enable_current_limitation"},
 }
 
 

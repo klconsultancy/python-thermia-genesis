@@ -15,8 +15,8 @@ from thermia_genesis.v17_1 import ABSENT_SENSOR
 class Cooling(Subsystem):
     """The cooling subsystem."""
 
-    enable_active_cooling = coil(10)
-    enable_passive_cooling = coil(33)
+    enable_active_cooling = coil(10, writable=True)
+    enable_passive_cooling = coil(33, writable=True)
 
     # Alarms
     supply_line_sensor_alarm = discrete_input(47)

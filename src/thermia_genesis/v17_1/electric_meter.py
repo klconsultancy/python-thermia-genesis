@@ -9,7 +9,7 @@ class ElectricMeter(Subsystem):
     """The electric meter subsystem."""
 
     # Also tells whether a meter is connected (docs/design.md).
-    enable_current_limitation = coil(26)
+    enable_current_limitation = coil(26, writable=True)
 
     # Phase currents
     l1_current = input_register(gauge(69, 0.01, unit="A"))
