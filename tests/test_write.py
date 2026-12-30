@@ -366,3 +366,18 @@ def test_round_refuses_a_discrete_input() -> None:
 def test_round_turns_a_value_too_big_to_round_into_a_value_error(value: float) -> None:
     with pytest.raises(ValueError, match="too big"):
         Settings.set_point.round(value)
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "kind"),
+    [
+        (Settings.control, 2.9, int),
+        (Settings.set_point, 21.554, float),
+        (Settings.limit, 0.26, float),
+    ],
+)
+def test_round_gives_an_int_for_a_whole_number_register(
+    field: Field[Any], value: float, kind: type
+) -> None:
+    # A register of whole numbers gets an int, not a float that happens to be whole.
+    assert type(field.round(value)) is kind
