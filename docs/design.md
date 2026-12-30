@@ -70,10 +70,13 @@ Domain terms are defined in [`CONTEXT.md`](../CONTEXT.md).
   (`between(10, 40)`, `member_of(OperationalMode)`). Discrete inputs and input registers are
   never writable, whatever their declaration says. A test lists the writable fields, so each
   one is a deliberate choice. So far they are what the Home Assistant integration needs
-  first: the coils `reset_all_alarms`, `enable_tap_water` and `enable_heat`; the holding
-  registers `comfort_wheel_setting`, the tap water `start_temperature` and
-  `stop_temperature`, `operational_mode`, `power_consumption_control_mode` and
-  `input_power_limit`.
+  first: the coils `reset_all_alarms`, `enable_tap_water` and `enable_heat`, plus the Enable
+  coils of features a user switches (cooling, mix valve 1, pool, the external additional
+  heater, the fixed system supply set point, current limitation; the list is in the errata,
+  with the coils left out and why); the holding registers `comfort_wheel_setting`, the tap
+  water `start_temperature` and `stop_temperature`, `operational_mode`,
+  `power_consumption_control_mode`, `input_power_limit`, `enabled_immersion_heater` and
+  `outdoor_temperature_source`.
 - The protocol document gives no range for any setting, so a validator holds a range with
   a source, recorded in the errata, or else the range the register can hold without
   changing its meaning. `modbus_connection` encodes leniently: a signed 16-bit field takes
