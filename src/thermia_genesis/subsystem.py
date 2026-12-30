@@ -109,10 +109,10 @@ class Field[T]:
         ``TypeError`` for a bool or a bit (coil or discrete input) and ``ValueError`` for a
         value that isn't finite or is too big to round.
         """
-        number = self._finite_number(value)
         resolution = getattr(self.field, "scale", 1)
         offset = getattr(self.field, "offset", 0)
         try:
+            number = self._finite_number(value)
             steps = round((number - offset) / resolution)
         except OverflowError:
             msg = f"too big to round, got {value}"

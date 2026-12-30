@@ -349,6 +349,7 @@ def test_round_refuses_a_discrete_input() -> None:
         Settings.alarm.round(0.7)
 
 
-def test_round_turns_a_value_too_big_to_round_into_a_value_error() -> None:
+@pytest.mark.parametrize("value", [1e307, 10**400])
+def test_round_turns_a_value_too_big_to_round_into_a_value_error(value: float) -> None:
     with pytest.raises(ValueError, match="too big"):
-        Settings.set_point.round(1e307)
+        Settings.set_point.round(value)
