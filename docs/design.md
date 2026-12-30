@@ -212,6 +212,10 @@ await pump.status.write(Status.operational_mode, OperationalMode.STANDBY)
 
 ## Dump CLI
 
+- `thermia_genesis.dump(unit)` is public API, so a consumer (the Home Assistant
+  diagnostics) can build the same JSON without the CLI. `GROUPS` (register space to
+  component group) and `SUBSYSTEMS` (the subsystem attributes of `ThermiaGenesis`) are
+  exported next to it, so a consumer doesn't keep copies that drift when a part is added.
 - `thermia-genesis dump <target>` (`thermia_genesis.cli`) takes the connection arguments of
   `modbus_connection.cli_helper` (TCP or serial) and `--unit` (default 1).
 - It reads what `ThermiaGenesis` reads, so only mapped addresses of the parts the pump has.
