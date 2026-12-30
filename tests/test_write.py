@@ -19,8 +19,9 @@ from thermia_genesis.subsystem import (
     input_register,
     member_of,
 )
-from thermia_genesis.v17_1.enums import OperationalMode
+from thermia_genesis.v17_1.enums import ImmersionHeater, OperationalMode
 from thermia_genesis.v17_1.heat import Heat
+from thermia_genesis.v17_1.heat_pump_unit import HeatPumpUnit
 
 
 class Settings(Subsystem):
@@ -296,6 +297,18 @@ def test_a_field_that_cannot_be_written_has_no_validator() -> None:
 def test_between_refuses_bounds_the_wrong_way_round() -> None:
     with pytest.raises(ValueError, match="low 40 is above high 10"):
         between(40, 10)
+
+
+async def test_write_sets_the_immersion_heater_and_refuses_an_unknown_value(
+    mock_modbus_unit: MockModbusUnit,
+) -> None:
+    unit = HeatPumpUnit(mock_modbus_unit)
+
+    await unit.write(HeatPumpUnit.enabled_immersion_heater, ImmersionHeater.INTERNAL)
+    with pytest.raises(ValueError, match="enabled_immersion_heater"):
+        await unit.write(HeatPumpUnit.enabled_immersion_heater, 1)  # type: ignore[misc]
+
+    assert mock_modbus_unit.holding[321] == 2
 
 
 @pytest.mark.parametrize(

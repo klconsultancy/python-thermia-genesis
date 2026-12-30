@@ -9,6 +9,7 @@ from thermia_genesis.subsystem import (
     discrete_input,
     holding_register,
     input_register,
+    member_of,
 )
 from thermia_genesis.v17_1 import ABSENT_SENSOR, ABSENT_SENSOR_AT_SCALE_10
 from thermia_genesis.v17_1.enums import ImmersionHeater, OutdoorTemperatureSource, SmartGridMode
@@ -18,7 +19,7 @@ class HeatPumpUnit(Subsystem):
     """The heat pump unit subsystem."""
 
     reset_all_alarms = coil(3, writable=True)
-    enable_external_additional_heater = coil(5)
+    enable_external_additional_heater = coil(5, writable=True)
     enable_flow_pressure_switch = coil(7)
     enable_tap_water = coil(8, writable=True)
     enable_heat = coil(9, writable=True)
@@ -28,7 +29,7 @@ class HeatPumpUnit(Subsystem):
     enable_additional_heater_only = coil(25)
     enable_variable_speed_condenser_pump = coil(34)
     enable_variable_speed_brine_pump = coil(35)
-    enable_outdoor_temperature_dependent_external_heater = coil(39)
+    enable_outdoor_temperature_dependent_external_heater = coil(39, writable=True)
     enable_brine_in_monitoring = coil(40)
     enable_evaporator_freeze_protection = coil(42)
     enable_continuous_condenser_pump = coil(59)
@@ -171,7 +172,9 @@ class HeatPumpUnit(Subsystem):
     external_heater_outdoor_temperature_limit = holding_register(
         gauge(304, 0.01, nan=ABSENT_SENSOR, unit="°C")
     )
-    enabled_immersion_heater = holding_register(enum(321, ImmersionHeater))
+    enabled_immersion_heater = holding_register(
+        enum(321, ImmersionHeater, writable=member_of(ImmersionHeater))
+    )
 
     # Pump speeds
     condenser_pump_lowest_allowed_speed = holding_register(gauge(76, 0.01, unit="%"))
@@ -182,7 +185,9 @@ class HeatPumpUnit(Subsystem):
     brine_pump_standby_speed = holding_register(gauge(82, 0.01, unit="%"))
 
     # Outdoor temperature from a building management system (BMS)
-    outdoor_temperature_source = holding_register(enum(117, OutdoorTemperatureSource))
+    outdoor_temperature_source = holding_register(
+        enum(117, OutdoorTemperatureSource, writable=member_of(OutdoorTemperatureSource))
+    )
     bms_outdoor_temperature = holding_register(gauge(118, 0.01, nan=ABSENT_SENSOR, unit="°C"))
 
     # Current and power limitation

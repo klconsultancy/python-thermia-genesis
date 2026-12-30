@@ -15,8 +15,8 @@ from thermia_genesis.v17_1 import ABSENT_SENSOR, ABSENT_SENSOR_AT_SCALE_10
 class Pool(Subsystem):
     """The pool subsystem."""
 
-    enable_pool = coil(28)
-    enable_external_additional_heater = coil(31)
+    enable_pool = coil(28, writable=True)
+    enable_external_additional_heater = coil(31, writable=True)
 
     return_line_sensor_alarm = discrete_input(76)
     external_stop = discrete_input(77)
