@@ -12,6 +12,7 @@ from modbus_connection.exceptions import (
 from modbus_connection.mock import MockModbusConnection, MockModbusUnit, WriteEvent
 
 from thermia_genesis import cli
+from thermia_genesis import dump as dump_pump
 
 
 def reference_pump(unit: MockModbusUnit) -> None:
@@ -28,7 +29,7 @@ async def test_dump_holds_the_firmware_parts_registers_and_values(
 ) -> None:
     reference_pump(mock_modbus_unit)
 
-    dump = await cli.dump(mock_modbus_unit)
+    dump = await dump_pump(mock_modbus_unit)
 
     assert dump["firmware"] == "17.1.11"
     assert dump["parts"] == {
@@ -52,7 +53,7 @@ async def test_dump_holds_every_enable_coil(mock_modbus_unit: MockModbusUnit) ->
     # pump does: False, not a refusal.
     reference_pump(mock_modbus_unit)
 
-    dump = await cli.dump(mock_modbus_unit)
+    dump = await dump_pump(mock_modbus_unit)
 
     coils = dump["registers"]["coil"]
     assert {address: coils[address] for address in ("6", "10", "11", "26", "28", "33")} == {
@@ -70,7 +71,7 @@ async def test_dump_records_a_space_that_fails(mock_modbus_unit: MockModbusUnit)
     reference_pump(mock_modbus_unit)
     mock_modbus_unit.fail_read(319, IllegalDataAddressError(), register_type="input")
 
-    dump = await cli.dump(mock_modbus_unit)
+    dump = await dump_pump(mock_modbus_unit)
 
     assert list(dump["failed"]) == ["input"]
     assert "input" not in dump["registers"]
@@ -81,7 +82,7 @@ async def test_dump_stops_on_a_timeout(mock_modbus_unit: MockModbusUnit) -> None
     mock_modbus_unit.fail_read(0, ModbusTimeoutError(), register_type="holding")
 
     with pytest.raises(ModbusTimeoutError):
-        await cli.dump(mock_modbus_unit)
+        await dump_pump(mock_modbus_unit)
 
 
 async def test_dump_never_writes(mock_modbus_unit: MockModbusUnit) -> None:
@@ -89,7 +90,7 @@ async def test_dump_never_writes(mock_modbus_unit: MockModbusUnit) -> None:
     mock_modbus_unit.on_write(writes.append)
     reference_pump(mock_modbus_unit)
 
-    await cli.dump(mock_modbus_unit)
+    await dump_pump(mock_modbus_unit)
 
     assert writes == []
 
