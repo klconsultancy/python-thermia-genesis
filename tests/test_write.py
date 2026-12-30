@@ -342,3 +342,13 @@ def test_round_refuses_a_bool_and_a_coil() -> None:
         Settings.control.round(True)  # noqa: FBT003
     with pytest.raises(TypeError, match="enable takes a number, got False"):
         Settings.enable.round(False)  # noqa: FBT003
+
+
+def test_round_refuses_a_discrete_input() -> None:
+    with pytest.raises(TypeError, match="alarm takes a number, got 0.7"):
+        Settings.alarm.round(0.7)
+
+
+def test_round_turns_a_value_too_big_to_round_into_a_value_error() -> None:
+    with pytest.raises(ValueError, match="too big"):
+        Settings.set_point.round(1e307)

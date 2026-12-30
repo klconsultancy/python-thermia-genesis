@@ -106,18 +106,27 @@ class Field[T]:
 
         A caller that converts units (°F to °C) and so holds a float that isn't a whole
         multiple of the resolution rounds with this before ``Subsystem.write``. Raises
-        ``TypeError`` for a bool or a coil and ``ValueError`` for a value that isn't finite.
+        ``TypeError`` for a bool or a bit (coil or discrete input) and ``ValueError`` for a
+        value that isn't finite or is too big to round.
         """
         number = self._finite_number(value)
         resolution = getattr(self.field, "scale", 1)
         offset = getattr(self.field, "offset", 0)
-        steps = round((number - offset) / resolution)
+        try:
+            steps = round((number - offset) / resolution)
+        except OverflowError:
+            msg = f"too big to round, got {value}"
+            raise ValueError(msg) from None
         # Rounding the product drops float noise, such as 0.30000000000000004 for 3 * 0.1.
         return round(steps * resolution + offset, 10)
 
     def _finite_number(self, value: object) -> float:
-        """Return a number, refusing a bool, a coil and anything that isn't finite."""
-        if self.space == "coil" or isinstance(value, bool) or not isinstance(value, int | float):
+        """Return a number, refusing a bool, a bit and anything that isn't finite."""
+        if (
+            self.space in {"coil", "discrete"}
+            or isinstance(value, bool)
+            or not isinstance(value, int | float)
+        ):
             msg = f"{self.name} takes a number, got {value!r}"
             raise TypeError(msg)
         if not math.isfinite(value):
