@@ -296,3 +296,60 @@ def test_a_field_that_cannot_be_written_has_no_validator() -> None:
 def test_between_refuses_bounds_the_wrong_way_round() -> None:
     with pytest.raises(ValueError, match="low 40 is above high 10"):
         between(40, 10)
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "expected"),
+    [
+        (Settings.set_point, 21.554, 21.55),
+        (Settings.set_point, 21.556, 21.56),
+        (Settings.limit, 0.04, 0.0),
+        (Settings.limit, 0.26, 0.3),
+        (Settings.control, 2.9, 3),
+        (Settings.control, -0.4, 0),
+    ],
+)
+def test_round_snaps_a_value_to_the_register_step(
+    field: Field[Any], value: float, expected: float
+) -> None:
+    rounded = field.round(value)
+
+    assert rounded == expected
+    field.check(rounded)
+
+
+@pytest.mark.parametrize("value", [0.0, 0.1 + 0.2, 21.349999, 1e6 / 3, -7.77, 31.4159])
+@pytest.mark.parametrize("field", [Settings.set_point, Settings.limit, Settings.control])
+def test_round_always_gives_a_value_check_accepts(field: Field[Any], value: float) -> None:
+    field.check(field.round(value))
+
+
+def test_round_keeps_the_offset_of_the_register() -> None:
+    offset = Field("holding", gauge(1, 0.5, offset=0.25, writable=True))
+
+    assert offset.round(10.4) == 10.25
+    offset.check(offset.round(10.4))
+
+
+@pytest.mark.parametrize("value", [math.nan, math.inf])
+def test_round_refuses_a_value_that_is_not_finite(value: float) -> None:
+    with pytest.raises(ValueError, match="must be a finite number"):
+        Settings.set_point.round(value)
+
+
+def test_round_refuses_a_bool_and_a_coil() -> None:
+    with pytest.raises(TypeError, match="control takes a number, got True"):
+        Settings.control.round(True)  # noqa: FBT003
+    with pytest.raises(TypeError, match="enable takes a number, got False"):
+        Settings.enable.round(False)  # noqa: FBT003
+
+
+def test_round_refuses_a_discrete_input() -> None:
+    with pytest.raises(TypeError, match=r"alarm takes a number, got 0\.7"):
+        Settings.alarm.round(0.7)
+
+
+@pytest.mark.parametrize("value", [1e307, 10**400])
+def test_round_turns_a_value_too_big_to_round_into_a_value_error(value: float) -> None:
+    with pytest.raises(ValueError, match="too big"):
+        Settings.set_point.round(value)
