@@ -87,6 +87,9 @@ Domain terms are defined in [`CONTEXT.md`](../CONTEXT.md).
   2, which is EVU in SG-Ready mode. The check uses the field's fixed scale; no field of
   the map takes its scale from another register. A test enforces that every writable
   register field has a validator.
+- `Field.round` snaps a number to that same step, for a caller that converts units and so
+  holds a float that `Field.check` would refuse. A test checks that its result always
+  passes `check`, so the two rules can't drift apart.
 - Chapters 4–9 list a few registers that chapter 3 doesn't (HGW, pool temperatures). They
   are mapped from their chapter and recorded in the errata.
 - The energy statistics (input 348–365 and 380–397) are in no edition of the protocol
