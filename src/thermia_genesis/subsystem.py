@@ -94,17 +94,45 @@ class Field[T]:
                 msg = f"{self.name} takes a bool, got {value!r}"
                 raise TypeError(msg)
             return
-        if isinstance(value, bool) or not isinstance(value, int | float):
+        number = self._finite_number(value)
+        resolution = getattr(self.field, "scale", 1)
+        steps = (number - getattr(self.field, "offset", 0)) / resolution
+        if not math.isclose(steps, round(steps), abs_tol=1e-6):
+            msg = f"must be a multiple of {resolution:g}, got {value}"
+            raise ValueError(msg)
+
+    def round(self, value: float) -> float:
+        """Round a number to the nearest value of the register's step, which ``check`` accepts.
+
+        A caller that converts units (°F to °C) and so holds a float that isn't a whole
+        multiple of the resolution rounds with this before ``Subsystem.write``. Raises
+        ``TypeError`` for a bool or a bit (coil or discrete input) and ``ValueError`` for a
+        value that isn't finite or is too big to round.
+        """
+        resolution = getattr(self.field, "scale", 1)
+        offset = getattr(self.field, "offset", 0)
+        try:
+            number = self._finite_number(value)
+            steps = round((number - offset) / resolution)
+        except OverflowError:
+            msg = f"too big to round, got {value}"
+            raise ValueError(msg) from None
+        # Rounding the product drops float noise, such as 0.30000000000000004 for 3 * 0.1.
+        return round(steps * resolution + offset, 10)
+
+    def _finite_number(self, value: object) -> float:
+        """Return a number, refusing a bool, a bit and anything that isn't finite."""
+        if (
+            self.space in {"coil", "discrete"}
+            or isinstance(value, bool)
+            or not isinstance(value, int | float)
+        ):
             msg = f"{self.name} takes a number, got {value!r}"
             raise TypeError(msg)
         if not math.isfinite(value):
             msg = f"must be a finite number, got {value}"
             raise ValueError(msg)
-        resolution = getattr(self.field, "scale", 1)
-        steps = (value - getattr(self.field, "offset", 0)) / resolution
-        if not math.isclose(steps, round(steps), abs_tol=1e-6):
-            msg = f"must be a multiple of {resolution:g}, got {value}"
-            raise ValueError(msg)
+        return value
 
     if TYPE_CHECKING:
 

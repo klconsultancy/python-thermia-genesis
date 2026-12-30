@@ -25,7 +25,7 @@ from tmodbus.pdu import (
 )
 from tmodbus.server import AsyncTcpServer, ModbusRequestRouter
 
-from thermia_genesis import ThermiaGenesis, cli
+from thermia_genesis import ThermiaGenesis, cli, dump
 from thermia_genesis.v17_1.heat import Heat
 from thermia_genesis.v17_1.heat_pump_unit import HeatPumpUnit
 
@@ -109,7 +109,7 @@ async def test_reads_the_reference_pump_over_tcp(reference_pump: int) -> None:
         assert report.complete
         assert str(pump.firmware_version) == "17.1.11"
         # Every read stays within the fixture, so the server refused nothing.
-        assert await cli.dump(unit) == REFERENCE_PUMP
+        assert await dump(unit) == REFERENCE_PUMP
     finally:
         await connection.close()
 

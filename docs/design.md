@@ -90,6 +90,9 @@ Domain terms are defined in [`CONTEXT.md`](../CONTEXT.md).
   2, which is EVU in SG-Ready mode. The check uses the field's fixed scale; no field of
   the map takes its scale from another register. A test enforces that every writable
   register field has a validator.
+- `Field.round` snaps a number to that same step, for a caller that converts units and so
+  holds a float that `Field.check` would refuse. A test checks that its result always
+  passes `check`, so the two rules can't drift apart.
 - Chapters 4–9 list a few registers that chapter 3 doesn't (HGW, pool temperatures). They
   are mapped from their chapter and recorded in the errata.
 - The energy statistics (input 348–365 and 380–397) are in no edition of the protocol
@@ -215,6 +218,10 @@ await pump.status.write(Status.operational_mode, OperationalMode.STANDBY)
 
 ## Dump CLI
 
+- `thermia_genesis.dump(unit)` is public API, so a consumer (the Home Assistant
+  diagnostics) can build the same JSON without the CLI. `GROUPS` (register space to
+  component group) and `SUBSYSTEMS` (the subsystem attributes of `ThermiaGenesis`) are
+  exported next to it, so a consumer doesn't keep copies that drift when a part is added.
 - `thermia-genesis dump <target>` (`thermia_genesis.cli`) takes the connection arguments of
   `modbus_connection.cli_helper` (TCP or serial) and `--unit` (default 1).
 - It reads what `ThermiaGenesis` reads, so only mapped addresses of the parts the pump has.

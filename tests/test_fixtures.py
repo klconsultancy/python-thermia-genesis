@@ -12,8 +12,7 @@ from typing import Any
 import pytest
 from modbus_connection.mock import MockModbusUnit
 
-from thermia_genesis import ThermiaGenesis
-from thermia_genesis.cli import dump
+from thermia_genesis import ThermiaGenesis, dump
 
 FIXTURES: dict[str, dict[str, Any]] = {
     path.name: json.loads(path.read_text(encoding="utf-8"))
