@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.7.0](https://github.com/klconsultancy/python-thermia-genesis/compare/v0.6.0...v0.7.0) (2026-12-30)
+
+
+### Features
+
+* export dump, GROUPS and SUBSYSTEMS as public API ([#90](https://github.com/klconsultancy/python-thermia-genesis/issues/90)) ([21b025d](https://github.com/klconsultancy/python-thermia-genesis/commit/21b025dc11615058122cf5ede233bbded2e2dc04))
+* make enums and enable coils writable ([#91](https://github.com/klconsultancy/python-thermia-genesis/issues/91)) ([4bfea2d](https://github.com/klconsultancy/python-thermia-genesis/commit/4bfea2d503b1f5709d9147a8950a79576ad6d3fe))
+* round a value to the register step with Field.round ([#89](https://github.com/klconsultancy/python-thermia-genesis/issues/89)) ([3cd385d](https://github.com/klconsultancy/python-thermia-genesis/commit/3cd385d4dfb494d403a89e6e42ce4362fe067e19))
+
 ## [0.6.0](https://github.com/klconsultancy/python-thermia-genesis/compare/v0.5.0...v0.6.0) (2026-11-19)
 
 
