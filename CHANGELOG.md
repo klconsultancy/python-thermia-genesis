@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.1](https://github.com/klconsultancy/python-thermia-genesis/compare/v0.7.0...v0.7.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* give a whole-number register an int from Field.round ([#94](https://github.com/klconsultancy/python-thermia-genesis/issues/94)) ([c34bbed](https://github.com/klconsultancy/python-thermia-genesis/commit/c34bbed6af6364b3217b0f7b7423c2545ecf6821))
+
 ## [0.7.0](https://github.com/klconsultancy/python-thermia-genesis/compare/v0.6.0...v0.7.0) (2026-12-30)
 
 
