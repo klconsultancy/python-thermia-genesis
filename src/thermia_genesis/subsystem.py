@@ -104,6 +104,8 @@ class Field[T]:
     def round(self, value: float) -> float:
         """Round a number to the nearest value of the register's step, which ``check`` accepts.
 
+        The result is an ``int`` for a register of whole numbers, else a ``float``.
+
         A caller that converts units (°F to °C) and so holds a float that isn't a whole
         multiple of the resolution rounds with this before ``Subsystem.write``. Raises
         ``TypeError`` for a bool or a bit (coil or discrete input) and ``ValueError`` for a
@@ -118,7 +120,13 @@ class Field[T]:
             msg = f"too big to round, got {value}"
             raise ValueError(msg) from None
         # Rounding the product drops float noise, such as 0.30000000000000004 for 3 * 0.1.
-        return round(steps * resolution + offset, 10)
+        rounded = round(steps * resolution + offset, 10)
+        # A register of whole numbers (resolution and offset) takes an int, not a whole float.
+        return (
+            int(rounded)
+            if float(resolution).is_integer() and float(offset).is_integer()
+            else rounded
+        )
 
     def _finite_number(self, value: object) -> float:
         """Return a number, refusing a bool, a bit and anything that isn't finite."""
