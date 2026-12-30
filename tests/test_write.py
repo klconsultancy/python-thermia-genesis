@@ -345,7 +345,7 @@ def test_round_refuses_a_bool_and_a_coil() -> None:
 
 
 def test_round_refuses_a_discrete_input() -> None:
-    with pytest.raises(TypeError, match="alarm takes a number, got 0.7"):
+    with pytest.raises(TypeError, match=r"alarm takes a number, got 0\.7"):
         Settings.alarm.round(0.7)
 
 
