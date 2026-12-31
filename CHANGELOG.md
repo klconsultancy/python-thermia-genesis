@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.2](https://github.com/klconsultancy/python-thermia-genesis/compare/v0.7.1...v0.7.2) (2026-12-31)
+
+
+### Documentation
+
+* record that an Enable coil can make its part absent ([#93](https://github.com/klconsultancy/python-thermia-genesis/issues/93)) ([aa25e66](https://github.com/klconsultancy/python-thermia-genesis/commit/aa25e6627d1c22b12cad437fcd5d5caaab9c16de))
+
 ## [0.7.1](https://github.com/klconsultancy/python-thermia-genesis/compare/v0.7.0...v0.7.1) (2026-12-30)
 
 
